@@ -1,0 +1,44 @@
+name: publish-v2
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-v2
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish the build from the zip in history
+        run: |
+          set -euo pipefail
+          ZIPNAME=1-green-arrow-concept-ccfc4210.zip
+          shopt -s nullglob
+          for f in .github/workflows/*.yml; do
+            case "$f" in
+              *publish-v2.yml) echo "keeping $f" ;;
+              *) git rm -q -f "$f" && echo "retired $f" ;;
+            esac
+          done
+          rm -f *.zip
+          git show 1c231796:"$ZIPNAME" > /tmp/build.zip
+          echo "zip bytes: $(stat -c %s /tmp/build.zip)"
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          unzip -q /tmp/build.zip -d /tmp/site
+          if [ ! -f /tmp/site/index.html ]; then echo "zip has no root index.html"; exit 1; fi
+          find . -mindepth 1 -maxdepth 1 -not -name .git -not -name .github -exec rm -rf {} +
+          cp -a /tmp/site/. .
+          [ -f README.md ] || printf 'Green Arrow site\n' > README.md
+          echo '--- published files:'
+          find . -type f -not -path './.git/*' -printf '%P %s bytes\n' | sort
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish the Green Arrow build (original files)" || echo "nothing to commit"
+          git push
