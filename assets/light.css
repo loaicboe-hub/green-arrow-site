@@ -102,3 +102,46 @@ body.lt .ab-side h4{color:var(--gold-t)}
 
 /* the footer wordmark keeps the bright gold in site.css: darken it on white */
 body.lt .hd.sc .wm-t i,body.lt .ft .wm-t i{color:var(--gold-t)}
+
+/* ===========================================================
+   Home page. It now runs the light palette too: the hero band
+   keeps its photograph and its light type, the marquee stays
+   white with green text, every section below goes cream with
+   green ink. The scoping below restores the dark-surface tokens
+   inside the hero only.
+   =========================================================== */
+body.lt .hero{
+  --sand:#EFE6D2;--sand-2:#F7F0E1;
+  --mute:rgba(239,230,210,.72);--mute-2:rgba(239,230,210,.86);
+  --line:rgba(239,230,210,.13);--line-2:rgba(239,230,210,.07);
+  --gold-t:var(--gold);
+}
+/* the h1 inherits its colour from body, so it needs the light value set on itself */
+body.lt .hero h1{color:#EFE6D2}
+body.lt .hero .btn-o{border-color:rgba(239,230,210,.26);color:var(--sand)}
+body.lt .hero .btn-o:hover{border-color:var(--gold);color:var(--acc)}
+body.lt .hero .hint{color:rgba(239,230,210,.86)}
+
+/* sections: the two dark washes become a faint cream tint */
+body.lt .mani{background:linear-gradient(180deg,transparent,rgba(17,41,31,.04) 40%,transparent)}
+body.lt .nums{border-block-color:rgba(17,41,31,.10);background:linear-gradient(180deg,rgba(255,255,255,.75),transparent)}
+body.lt .nums-grid{background:rgba(17,41,31,.10)}
+body.lt .nums-grid div{background:#F7F5EE}
+
+/* small gold caps and numbers on light */
+body.lt .nums-grid span,body.lt .ini-item b,body.lt .br-card .tag,body.lt .br-card .more,
+body.lt .ct-rows b,body.lt .mani-p em{color:var(--gold-t)}
+
+/* the giant wordmark was cream on dark; on cream it needs green */
+body.lt .bigmark h2{
+  background:linear-gradient(180deg,#11291F 8%,rgba(17,41,31,.58) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+body.lt .bigmark svg path{stroke:var(--gold-t)}
+
+/* the activity rows: keep a clear hairline and a soft gold hover on cream */
+body.lt .act::before{background:linear-gradient(90deg,transparent,rgba(201,163,78,.10) 60%,rgba(201,163,78,.18))}
+body.lt .act:hover .n{color:var(--gold-t)}
+
+/* the gold rule over the contact block */
+body.lt .ct::before{background:linear-gradient(90deg,transparent,rgba(142,108,34,.5),transparent)}
