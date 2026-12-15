@@ -44,7 +44,7 @@
           '<b>' + esc(x[0].title || '(بدون اسم)') + '</b><i>' + esc(x[0].slug || '') + '</i></button>';
       });
     });
-    $('list').innerHTML = out || '<p class="empty">مفيش منتجات. اضغط «منتج جديد».</p>';
+    $('list').innerHTML = out || '<p class="empty">لا توجد منتجات. اضغط «منتج جديد».</p>';
     $('count').textContent = data.products.length + ' منتج';
     [].slice.call(document.querySelectorAll('.item')).forEach(function (b) {
       b.onclick = function () { open(+b.dataset.i); };

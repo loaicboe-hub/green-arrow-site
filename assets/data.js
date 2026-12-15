@@ -30,7 +30,7 @@ window.GA_DATA = {
       desc: "لحوم مقطعة تُجمّد سريعًا بعد التجهيز وتُعبأ بولي لاينر داخل كرتون، مع بيانات الدفعة على كل كرتونة. الشحن بمواصفات يحددها المشتري قبل التحميل: القطع، الوزن، ودرجة التجميد.",
       descEn: "Cuts blast-frozen after preparation, packed in a poly-lined carton with batch data on every box. Shipping follows the specification the buyer sets before loading: cuts, weight and freezing level.",
       season: [2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 3, 3],
-      seasonNote: "متاح طول العام، والطلب بيزيد في الربع الأخير",
+      seasonNote: "متوفر على مدار العام، ويبلغ الطلب ذروته في الربع الأخير",
       seasonNoteEn: "Available all year, demand peaks in the last quarter",
       specs: [
         { k: "التعبئة", kEn: "Packing", v: "كرتون بولي لاينر", vEn: "Poly-lined carton" },
@@ -43,13 +43,13 @@ window.GA_DATA = {
       slug: "potatoes", section: "potato",
       title: "بطاطس", titleEn: "Potatoes",
       img: "assets/products/potato.jpg",
-      desc: "بطاطس من دورات زراعية مخططة وتقاوي مختارة، تُفرز حسب الحجم وتُدرّج قبل التعبئة. الحصاد يبدأ من مارس، والتعبئة في شكاير ٢٠ كجم أو حسب طلب المشتري.",
+      desc: "بطاطس من دورات زراعية مخططة وتقاوي مختارة، تُفرز حسب الحجم وتُدرّج قبل التعبئة. الحصاد يبدأ من مارس، والتعبئة في أكياس ٢٠ كجم أو وفق طلب المشتري.",
       descEn: "Potatoes from planned crop cycles and selected seed, sorted by size and calibrated before packing. Harvest starts in March; packing in 20 kg sacks or to the buyer's order.",
       season: [2, 1, 1, 3, 3, 3, 2, 2, 2, 2, 2, 2],
-      seasonNote: "حصاد مارس - يونيو، ومخزون بعد كده",
+      seasonNote: "الحصاد من مارس إلى يونيو، ويُخزَّن المحصول بعد ذلك",
       seasonNoteEn: "Harvest March to June, stored after that",
       specs: [
-        { k: "التعبئة", kEn: "Packing", v: "شيكارة ٢٠ كجم", vEn: "20 kg sack" },
+        { k: "التعبئة", kEn: "Packing", v: "كيس ٢٠ كجم", vEn: "20 kg sack" },
         { k: "الفرز", kEn: "Grading", v: "حسب الحجم", vEn: "By size" },
         { k: "المصدر", kEn: "Source", v: "دورات زراعية مخططة", vEn: "Planned crop cycles" },
         { k: "التقاوي", kEn: "Seed", v: "مختارة لكل دورة", vEn: "Selected per cycle" }
@@ -59,10 +59,10 @@ window.GA_DATA = {
       slug: "cotton", section: "cotton",
       title: "قطن طويل التيلة", titleEn: "Long-staple cotton",
       img: "assets/products/cotton.jpg",
-      desc: "قطن سوداني طويل التيلة يُفرز حسب درجة الألياف ويُكبس في بالات، مع متابعة على مستوى الألياف قبل التصدير. نعمل مع موردين نعرف مصدر المحصول عندهم.",
+      desc: "قطن سوداني طويل التيلة يُفرز حسب درجة الألياف ويُكبس في بالات، مع متابعة على مستوى الألياف قبل التصدير. نعمل مع موردين موثوقين تُعرف مصادر محصولهم.",
       descEn: "Long-staple Sudanese cotton, graded by fibre and pressed into bales, with fibre-level follow-up before export. We work with suppliers whose crop origin we know.",
       season: [3, 3, 2, 1, 1, 1, 1, 1, 1, 2, 2, 3],
-      seasonNote: "موسم الحصاد نوفمبر - مارس",
+      seasonNote: "موسم الحصاد من نوفمبر إلى مارس",
       seasonNoteEn: "Harvest season November to March",
       specs: [
         { k: "التعبئة", kEn: "Packing", v: "بالة مكبوسة", vEn: "Pressed bale" },
@@ -78,7 +78,7 @@ window.GA_DATA = {
       desc: "مانجا وفراولة وقرنبيط وبروكلي وبازلاء: فرز أولًا، ثم تجميد سريع، ثم تعبئة تحمل بيانات الدفعة. كل دفعة تُتابع من المصدر حتى الشحن.",
       descEn: "Mango, strawberry, cauliflower, broccoli and peas: sorted first, quick-frozen, then packed with batch data. Every batch is followed from source to shipping.",
       season: [1, 1, 1, 1, 3, 3, 3, 3, 2, 1, 1, 1],
-      seasonNote: "موسم الفواكه مايو - سبتمبر",
+      seasonNote: "موسم الفواكه من مايو إلى سبتمبر",
       seasonNoteEn: "Fruit season May to September",
       specs: [
         { k: "التعبئة", kEn: "Packing", v: "كرتون ١٠ كجم", vEn: "10 kg carton" },
@@ -97,7 +97,7 @@ window.GA_DATA = {
       seasonNote: "إنتاج مستمر طول العام",
       seasonNoteEn: "Continuous production all year",
       specs: [
-        { k: "التعبئة", kEn: "Packing", v: "شيكارة ٥٠ كجم", vEn: "50 kg sack" },
+        { k: "التعبئة", kEn: "Packing", v: "كيس ٥٠ كجم", vEn: "50 kg sack" },
         { k: "التركيبة", kEn: "Formula", v: "ثابتة من دفعة لأخرى", vEn: "Fixed batch to batch" },
         { k: "الاستخدام", kEn: "Use", v: "مزارع الدواجن", vEn: "Poultry farms" },
         { k: "المراجعة", kEn: "Review", v: "مع كل دفعة", vEn: "Every batch" }
@@ -110,7 +110,7 @@ window.GA_DATA = {
       desc: "محطات تحلية مياه تعمل بالطاقة الشمسية: تصميم وتوريد وتشغيل وصيانة. نبدأ من تحليل احتياج الموقع اليومي للمياه والطاقة، ثم التصميم، ثم التشغيل بصيانة دورية.",
       descEn: "Solar-powered water desalination: design, supply, operation and maintenance. We start from the site's daily water and power need, then design, then run it with scheduled maintenance.",
       season: [2, 2, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2],
-      seasonNote: "التنفيذ على مدار العام، والتركيب يفضّل في الأشهر الجافة",
+      seasonNote: "التنفيذ على مدار العام، ويُفضَّل التركيب في الأشهر الجافة",
       seasonNoteEn: "Built year round, installation prefers the dry months",
       specs: [
         { k: "النطاق", kEn: "Scope", v: "تصميم · توريد · تشغيل · صيانة", vEn: "Design · supply · O&M" },
