@@ -1,0 +1,90 @@
+name: publish-build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-build
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      FILES: |
+        admin/admin.css
+        admin/admin.js
+        admin/index.html
+        assets/banners/consult.jpg
+        assets/banners/cotton.jpg
+        assets/banners/feed.jpg
+        assets/banners/frozen.jpg
+        assets/banners/meat.jpg
+        assets/banners/potato.jpg
+        assets/banners/solar.jpg
+        assets/banners/sudan.jpg
+        assets/data.js
+        assets/hero-m.jpg
+        assets/hero.jpg
+        assets/i18n.js
+        assets/logo/favicon.ico
+        assets/logo/mark-16.png
+        assets/logo/mark-180.png
+        assets/logo/mark-32.png
+        assets/logo/mark-48.png
+        assets/logo/mark-512.png
+        assets/logo/mark.svg
+        assets/products/beef.jpg
+        assets/products/cotton.jpg
+        assets/products/feed.jpg
+        assets/products/frozen.jpg
+        assets/products/potato.jpg
+        assets/products/solar.jpg
+        assets/site.css
+        assets/site.js
+        consult.html
+        cotton.html
+        feed.html
+        fonts.css
+        fonts/marcellus-la-400.woff2
+        fonts/messiri-ar-400.woff2
+        fonts/messiri-ar-700.woff2
+        fonts/messiri-la-400.woff2
+        fonts/messiri-la-700.woff2
+        fonts/plex-ar-400.woff2
+        fonts/plex-ar-500.woff2
+        fonts/plex-la-400.woff2
+        fonts/plex-la-500.woff2
+        frozen.html
+        index.html
+        meat.html
+        potato.html
+        product.html
+        solar.html
+        sudan.html
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Mirror the live build and commit it
+        run: |
+          set -euo pipefail
+          echo "$FILES" | sed '/^$/d' | sort > /tmp/want.txt
+          while read -r p; do
+            mkdir -p "$(dirname "$p")"
+            curl -fsS --retry 3 --compressed "https://amazing-cassata-3de133.netlify.app/$p" -o "$p"
+            printf 'ok %s %s bytes\n' "$p" "$(wc -c < "$p")"
+          done < /tmp/want.txt
+          find . -type f -not -path './.git/*' -not -path './.github/*' -printf '%P\n' | sort > /tmp/have.txt
+          comm -13 /tmp/want.txt /tmp/have.txt | while read -r old; do
+            [ -z "$old" ] && continue
+            echo "removing stale file $old"
+            rm -f "$old"
+          done
+          printf 'Green Arrow site\n' > README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish the Green Arrow build" || echo "nothing to commit"
+          git push
