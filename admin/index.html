@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=45c73ea4-cc35-4380-9d2c-c235c27eaea3
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة المنتجات — السهم الأخضر</title>
+<link rel="preload" href="../fonts/messiri-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="admin.css">
+<script>/* render-safety: this page is complete without JS; the script only enables entrance animations */
+(function(){var d=document.documentElement;d.className+=' js';
+function show(){d.classList.add('ready');if(d.getAttribute('data-js-ok')==='1')return;
+var e=document.querySelectorAll('[data-rv]');for(var i=0;i<e.length;i++)e[i].className+=' in';}
+setTimeout(show,1400);window.addEventListener('error',function(){setTimeout(show,0)},true);})();
+</script>
+</head>
+<body>
+<header class="ah">
+  <div class="ah-t">
+    <b>إدارة المنتجات</b>
+    <span>كل التعديلات بتتحفظ في المتصفح، والتصدير بيطلع ملف <code>data.js</code> جاهز للاستبدال.</span>
+  </div>
+  <div class="ah-a">
+    <button id="btn-new" class="b b-g">منتج جديد</button>
+    <button id="btn-export" class="b">تصدير data.js</button>
+    <button id="btn-json" class="b">تصدير JSON</button>
+    <label class="b" for="file">استيراد</label>
+    <input id="file" type="file" accept=".js,.json" hidden>
+    <button id="btn-reset" class="b b-q">إعادة تعيين</button>
+  </div>
+</header>
+
+<main class="grid">
+  <aside class="list">
+    <div class="list-h"><span id="count"></span></div>
+    <div id="list"></div>
+  </aside>
+
+  <section class="ed">
+    <div class="ed-h"><h2 id="ed-title">اختر منتجًا</h2><span id="ed-state" class="state"></span></div>
+    <form id="form" autocomplete="off">
+      <div class="row">
+        <label>القسم<select name="section" id="f-section"></select></label>
+        <label>الـ slug<input name="slug" id="f-slug" dir="ltr" placeholder="frozen-beef"></label>
+      </div>
+      <div class="row">
+        <label>الاسم (عربي)<input name="title" id="f-title"></label>
+        <label>Name (EN)<input name="titleEn" id="f-titleEn" dir="ltr"></label>
+      </div>
+      <div class="row">
+        <label>صورة المنتج (مسار)<input name="img" id="f-img" dir="ltr" placeholder="assets/products/beef.jpg"></label>
+        <label>معاينة الصورة<input name="imgNote" id="f-imgnote" disabled dir="ltr" placeholder="—"></label>
+      </div>
+      <label class="full">الوصف (عربي)<textarea name="desc" id="f-desc" rows="3"></textarea></label>
+      <label class="full">Description (EN)<textarea name="descEn" id="f-descEn" rows="3" dir="ltr"></textarea></label>
+
+      <fieldset>
+        <legend>الموسم — 0 = لا شحن · 3 = ذروة</legend>
+        <div class="season" id="f-season"></div>
+      </fieldset>
+      <div class="row">
+        <label>ملاحظة الموسم (عربي)<input name="seasonNote" id="f-seasonNote"></label>
+        <label>Season note (EN)<input name="seasonNoteEn" id="f-seasonNoteEn" dir="ltr"></label>
+      </div>
+
+      <fieldset>
+        <legend>المواصفات</legend>
+        <div id="f-specs"></div>
+        <button type="button" class="b b-sm" id="btn-spec">+ صف</button>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="b b-g">حفظ التعديل</button>
+        <button type="button" class="b b-d" id="btn-del">حذف المنتج</button>
+      </div>
+    </form>
+  </section>
+
+  <aside class="prev">
+    <h3>معاينة</h3>
+    <div class="pcard" id="prev-card"></div>
+    <div class="phead" id="prev-head"></div>
+    <p class="hint">المعاينة بتتحدث مع أي تغيير في الفورم، والتصدير بيحفظ نفس الشكل اللي بيقراه الموقع.</p>
+  </aside>
+</main>
+
+<script src="../assets/data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="45c73ea4-cc35-4380-9d2c-c235c27eaea3" data-app-host="app.netlify.com" data-account-tier="free"></script>
