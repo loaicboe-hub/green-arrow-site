@@ -1,0 +1,49 @@
+name: publish-v3
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-v3
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Replace the site with the newest build zip
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for f in .github/workflows/*.yml; do
+            case "$f" in
+              *publish-v3.yml) echo "keeping $f" ;;
+              *) git rm -q -f "$f" && echo "retired $f" ;;
+            esac
+          done
+          ZIP=$(ls -1t *.zip 2>/dev/null | head -1 || true)
+          if [ -z "${ZIP:-}" ]; then echo "no zip in repo, nothing to publish"; exit 0; fi
+          echo "using $ZIP ($(stat -c %s "$ZIP") bytes)"
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          unzip -q "$ZIP" -d /tmp/site
+          if [ ! -f /tmp/site/index.html ]; then
+            D=$(find /tmp/site -maxdepth 2 -name index.html -printf '%h\n' | head -1)
+            if [ -z "${D:-}" ]; then echo "no index.html in zip"; exit 1; fi
+            SRC="$D"
+          else
+            SRC=/tmp/site
+          fi
+          find . -mindepth 1 -maxdepth 1 -not -name .git -not -name .github -exec rm -rf {} +
+          cp -a "$SRC"/. .
+          [ -f README.md ] || printf 'Green Arrow site\n' > README.md
+          echo '--- published files:'
+          find . -type f -not -path './.git/*' -printf '%P %s bytes\n' | sort
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish the Green Arrow build (clean replacement)" || echo "nothing to commit"
+          git push
