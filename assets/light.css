@@ -116,11 +116,32 @@ body.lt .hero{
   --line:rgba(239,230,210,.13);--line-2:rgba(239,230,210,.07);
   --gold-t:var(--gold);
 }
-/* the h1 inherits its colour from body, so it needs the light value set on itself */
-body.lt .hero h1{color:#EFE6D2}
-body.lt .hero .btn-o{border-color:rgba(239,230,210,.26);color:var(--sand)}
-body.lt .hero .btn-o:hover{border-color:var(--gold);color:var(--acc)}
-body.lt .hero .hint{color:rgba(239,230,210,.86)}
+/* Hero ink: light green (the user asked for light green writing on the photo,
+   not cream and not the dark page ink). Pinned per element so the band cannot
+   inherit the page's dark green if another sheet changes order.
+   #C2EFD4 = rgb(194,239,212), L 0.780: clears AA for small text against the
+   brightest 5% of the photograph behind the copy at both widths. */
+/* the photo keeps its crop; the scrim over the text column is a touch deeper in
+   the light build so the light green ink holds on the bright horizon band */
+body.lt .hero .hero-scrim{background:
+  linear-gradient(180deg,rgba(6,18,14,.92) 0%,rgba(6,18,14,.62) 20%,rgba(6,18,14,.34) 46%,rgba(6,18,14,.70) 82%,rgba(6,18,14,.93) 100%),
+  radial-gradient(78% 62% at 50% 50%,rgba(6,18,14,.58) 0%,rgba(6,18,14,.10) 62%,rgba(6,18,14,.50) 100%)}
+body.lt .hero .eyebrow{color:#C2EFD4}
+body.lt .hero h1{color:#C2EFD4}
+body.lt .hero .lead{color:#C2EFD4}
+body.lt .hero .btn-g{background:var(--gold);color:#0A1F17}
+body.lt .hero .btn-o{border-color:rgba(194,239,212,.66);color:#C2EFD4}
+body.lt .hero .btn-o:hover{border-color:#C2EFD4;color:#0A1F17;background:#C2EFD4}
+body.lt .hero .facts{border-top-color:rgba(194,239,212,.20)}
+body.lt .hero .facts b{color:#D9B463}
+body.lt .hero .facts span{color:#C2EFD4}
+body.lt .hero .hint{color:#C2EFD4}
+/* the gold second line stays gold, but its darkest stop is lifted so the gold
+   holds as large text over the bright part of the photo */
+body.lt .hero h1 .acc>span{
+  background:linear-gradient(178deg,#FBEFCE 4%,#E2C377 46%,#C9A34E 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
 
 /* sections: the two dark washes become a faint cream tint */
 body.lt .mani{background:linear-gradient(180deg,transparent,rgba(17,41,31,.04) 40%,transparent)}
