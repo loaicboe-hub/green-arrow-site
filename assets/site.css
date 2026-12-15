@@ -163,7 +163,7 @@ ol,ul{margin:0;padding:0;list-style:none}
 .ready .facts{opacity:1}
 .facts div{display:flex;align-items:baseline;gap:9px}
 .facts b{font-family:var(--lad);font-size:19px;color:var(--gold);font-weight:400}
-.facts span{font-size:11.5px;color:var(--mute-2);letter-spacing:.02em}
+.facts span{font-size:11.5px;color:rgba(239,230,210,.86);letter-spacing:.02em}
 .hint{
   position:absolute;bottom:clamp(18px,3vh,34px);inset-inline-end:var(--pad);z-index:3;
   display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.24em;
@@ -175,15 +175,19 @@ ol,ul{margin:0;padding:0;list-style:none}
 
 /* ---------- ticker ---------- */
 .marq{
-  border-block:1px solid var(--line-2);padding:26px 0;overflow:hidden;background:linear-gradient(180deg,rgba(8,25,15,.6),transparent);
+  border-block:1px solid rgba(17,41,31,.14);padding:26px 0;background:#FFFFFF;
 }
-.marq-t{display:flex;gap:44px;width:max-content;animation:slide 46s linear infinite;will-change:transform}
+.marq-w{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
+.marq-t{display:flex;gap:0;width:max-content;animation:slide 46s linear infinite;will-change:transform}
 .marq-t span{
   font-family:var(--ar);font-weight:700;font-size:clamp(1.5rem,3.4vw,2.7rem);
-  color:rgba(239,230,210,.16);display:flex;align-items:center;gap:44px;white-space:nowrap;
+  color:#0E3B2E;display:flex;align-items:center;gap:44px;white-space:nowrap;margin-inline-end:44px;
 }
-.marq-t span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.5}
+.marq-t span::after{content:"";width:5px;height:5px;border-radius:50%;background:#8E6C22;opacity:.85;flex:none}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@keyframes slide-ltr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+html[dir=ltr] .marq-t{animation-name:slide-ltr}
 
 /* ---------- section shell ---------- */
 .sec{padding:clamp(72px,11vh,140px) var(--pad);position:relative}
@@ -537,3 +541,8 @@ html:not(.js) .lead,html:not(.js) .hero .cta,html:not(.js) .facts,html:not(.js) 
 html:not(.js) .wm-a path{stroke-dashoffset:0}
 html.js.ready .lead,html.js.ready .hero .cta,html.js.ready .facts{opacity:1;transform:none}
 html.js.ready .hero h1 .ln>span{transform:none}
+
+/* ---------- legibility on the dark surfaces ---------- */
+/* small type on the home page was set at --mute-2 (.34 alpha = 2.7:1); lifted to .84 (9.8:1).
+   Scoped to pages without the light palette, so the cream inner pages are untouched. */
+body:not(.lt) .ft p,body:not(.lt) .ft-b,body:not(.lt) .bigmark .cap,body:not(.lt) .lang{color:rgba(239,230,210,.84)}

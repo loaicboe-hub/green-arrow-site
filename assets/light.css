@@ -1,0 +1,104 @@
+/* ===========================================================
+   Green Arrow — light surfaces for the inner pages
+   Loaded after site.css on every page except the home page.
+   The home page keeps its dark hero; the activity and product
+   pages, the admin panel and the shared chrome go light, with
+   green as ink and gold as the accent.
+   =========================================================== */
+body.lt{
+  --bg:#F7F5EE;
+  --bg2:#FFFFFF;
+  --sand:#11291F;                 /* green-black ink */
+  --sand-2:#0A1F17;
+  --gold:#C9A34E;                 /* brand gold, unchanged */
+  --gold-2:#A9812F;
+  --gold-t:#82611C;               /* gold for small text on light: 5.24:1 on cream */
+  --gold2:#82611C;                /* admin.css spelling */
+  --acc:#D9A94F;
+  --mute:rgba(17,41,31,.80);
+  --mute-2:rgba(17,41,31,.66);    /* 4.93:1 on cream, 5.07:1 on white */
+  --line:rgba(17,41,31,.16);
+  --line-2:rgba(17,41,31,.10);
+  background:var(--bg);color:var(--sand);
+}
+body.lt .vig{display:none}
+body.lt .grain{opacity:.028;mix-blend-mode:multiply}
+
+/* header: light on the photo band, then a solid cream bar once scrolled */
+body.lt .hd:not(.sc){--sand:#F7F0E1;--mute:rgba(247,240,225,.84);--line-2:rgba(247,240,225,.16);--gold-t:var(--gold)}
+body.lt .hd:not(.sc) .burger{border-color:rgba(247,240,225,.30)}
+/* menu open on a light page: the panel is cream, so the header type must go dark */
+body.lt.open .hd:not(.sc){--sand:#11291F;--mute:rgba(17,41,31,.80);--mute-2:rgba(17,41,31,.66);--line-2:rgba(17,41,31,.14);--gold-t:#82611C}
+body.lt.open .hd:not(.sc) .burger{border-color:rgba(17,41,31,.22)}
+body.lt .hd.sc{background:rgba(247,245,238,.95);-webkit-backdrop-filter:blur(16px) saturate(1.05);
+  backdrop-filter:blur(16px) saturate(1.05);border-bottom-color:rgba(17,41,31,.12)}
+body.lt .hd.sc .burger{border-color:rgba(17,41,31,.22)}
+
+/* buttons */
+body.lt .btn-o{border-color:rgba(17,41,31,.28);color:var(--sand)}
+body.lt .btn-o:hover{border-color:var(--gold);color:var(--gold-t)}
+body.lt .btn-g{color:#0A1F17}
+
+/* small gold text needs a deeper gold to stay readable on cream */
+body.lt .k,body.lt .steps b,body.lt .tm p,body.lt .ft h4,body.lt .aban .k{color:var(--gold-t)}
+body.lt .anav span{color:var(--mute-2)}
+body.lt .anav a:hover b{color:var(--gold-t)}
+body.lt .act .n{color:rgba(142,108,34,.85)}
+
+/* mobile menu on light pages */
+body.lt .mnav{background:rgba(247,245,238,.985);border-bottom-color:rgba(201,163,78,.34);
+  box-shadow:0 34px 60px -34px rgba(17,41,31,.28)}
+body.lt .mnav a{color:var(--sand);border-bottom-color:rgba(17,41,31,.10)}
+
+/* cards and plates */
+body.lt .prod{background:linear-gradient(180deg,#FFFFFF,rgba(247,245,238,.9));border-color:rgba(17,41,31,.10)}
+body.lt .pimg{background:#EDEAE0}
+body.lt .tm{background:linear-gradient(180deg,#FFFFFF,rgba(247,245,238,.7));border-color:rgba(17,41,31,.10)}
+body.lt .tph{background:radial-gradient(120% 120% at 30% 20%,rgba(201,163,78,.16),rgba(17,41,31,.05));
+  border-color:rgba(17,41,31,.14);color:var(--gold-t)}
+body.lt .br-card{background:linear-gradient(180deg,#FFFFFF,rgba(247,245,238,.9));border-color:rgba(17,41,31,.10)}
+
+/* footer */
+body.lt .ft{background:#FFFFFF;border-top-color:rgba(17,41,31,.10)}
+body.lt .ft-b{border-top-color:rgba(17,41,31,.10)}
+
+/* the activity / product photo band keeps light type over the photo */
+body.lt .aban{--sand:#F7F0E1;--sand-2:#FFFFFF;--mute:rgba(247,240,225,.78);--mute-2:rgba(247,240,225,.60);
+  --line:rgba(247,240,225,.20);--line-2:rgba(247,240,225,.14);--gold:#E3C88A;--gold-2:#EFD9A6;--gold-t:#E3C88A}
+body.lt .aban .shade{background:linear-gradient(180deg,rgba(4,14,10,.58) 0%,rgba(4,14,10,.06) 30%,
+  rgba(6,18,14,.52) 70%,rgba(6,18,14,.86) 100%)}
+
+
+/* the photo band keeps light type: colour is inherited, so set it explicitly */
+body.lt .aban,body.lt .aban-in,body.lt .aban h1,body.lt .aban .k .idx{color:#F7F0E1}
+body.lt .aban .aban-lead,body.lt .aban p{color:rgba(247,240,225,.86)}
+body.lt .aban .chips span{color:#F7F0E1;background:rgba(6,18,14,.5)}
+
+/* ---------- admin panel ---------- */
+body.lt .ah{background:#FFFFFF;border-bottom-color:rgba(17,41,31,.12)}
+body.lt code{background:rgba(17,41,31,.06)}
+body.lt .b{background:#FFFFFF;border-color:rgba(17,41,31,.16);color:var(--sand)}
+body.lt .b:hover{border-color:var(--gold);color:var(--gold-t)}
+body.lt .b-g{background:var(--gold);color:#0A1F17;border-color:var(--gold)}
+body.lt .b-g:hover{background:#D9A94F;color:#0A1F17}
+body.lt .b-d{color:#A33125;border-color:rgba(163,49,37,.35)}
+body.lt .item:hover{background:rgba(17,41,31,.045)}
+body.lt .item.on{background:rgba(201,163,78,.16);border-color:rgba(201,163,78,.55)}
+body.lt input,body.lt select,body.lt textarea{background:#FFFFFF;border-color:rgba(17,41,31,.18)}
+body.lt .pcard{background:#FFFFFF;border-color:rgba(17,41,31,.10)}
+body.lt .pimg{background:#EDEAE0}
+body.lt .state,body.lt .list-h,body.lt legend,body.lt .pb em,body.lt .ph small{color:var(--gold-t)}
+body.lt .spec .x:hover{color:#A33125}
+body.lt .b-q{color:var(--mute)}
+
+/* season chart: the pale gold bars need depth on a cream page */
+body.lt .chart{border-bottom-color:rgba(17,41,31,.16)}
+body.lt .chart .bar i{background:linear-gradient(180deg,#C9A34E,rgba(142,108,34,.45))}
+body.lt .chart .bar[data-v="3"] i{background:linear-gradient(180deg,#8E6C22,rgba(201,163,78,.62))}
+body.lt .chart .bar span{color:rgba(17,41,31,.72)}
+
+/* small gold caps that site.css paints with the bright brand gold */
+body.lt .ab-side h4{color:var(--gold-t)}
+
+/* the footer wordmark keeps the bright gold in site.css: darken it on white */
+body.lt .hd.sc .wm-t i,body.lt .ft .wm-t i{color:var(--gold-t)}
