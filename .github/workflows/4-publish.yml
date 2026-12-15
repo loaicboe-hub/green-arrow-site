@@ -1,0 +1,74 @@
+name: publish-files
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      FILES: |
+        admin/admin.css
+        admin/admin.js
+        admin/index.html
+        assets/banners/consult.jpg
+        assets/banners/cotton.jpg
+        assets/banners/feed.jpg
+        assets/banners/frozen.jpg
+        assets/banners/meat.jpg
+        assets/banners/potato.jpg
+        assets/banners/solar.jpg
+        assets/banners/sudan.jpg
+        assets/data.js
+        assets/hero-poster-m.jpg
+        assets/hero-poster.jpg
+        assets/i18n.js
+        assets/products/beef.jpg
+        assets/products/cotton.jpg
+        assets/products/feed.jpg
+        assets/products/frozen.jpg
+        assets/products/potato.jpg
+        assets/products/solar.jpg
+        assets/site.css
+        assets/site.js
+        consult.html
+        cotton.html
+        feed.html
+        fonts.css
+        fonts/marcellus-la-400.woff2
+        fonts/messiri-ar-400.woff2
+        fonts/messiri-ar-700.woff2
+        fonts/messiri-la-400.woff2
+        fonts/messiri-la-700.woff2
+        fonts/plex-ar-400.woff2
+        fonts/plex-ar-500.woff2
+        fonts/plex-la-400.woff2
+        fonts/plex-la-500.woff2
+        frozen.html
+        index.html
+        meat.html
+        potato.html
+        product.html
+        solar.html
+        sudan.html
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mirror and commit
+        run: |
+          set -euo pipefail
+          echo "$FILES" | while read -r p; do
+            [ -z "$p" ] && continue
+            mkdir -p "$(dirname "$p")"
+            curl -fsS --retry 3 --compressed "https://amazing-cassata-3de133.netlify.app/$p" -o "$p"
+          done
+          printf 'Green Arrow site\n' > README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish the Green Arrow build" || echo "nothing to commit"
+          git push
